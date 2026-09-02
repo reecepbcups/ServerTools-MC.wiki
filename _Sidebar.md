@@ -19,4 +19,4 @@
 
 ---
 - [Download (Spigot)](https://www.spigotmc.org/resources/servertools.95853/)
-- [Discord](https://discord.gg/r2WujRAQmh)
+- [Discord](https://discord.com/users/288822117993283604)

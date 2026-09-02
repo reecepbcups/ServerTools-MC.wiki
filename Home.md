@@ -46,4 +46,4 @@ Features:
 - Source: https://github.com/Reecepbcups/ServerTools-MC
 - Download: https://www.spigotmc.org/resources/servertools.95853/
 - Docs site: https://servertools.reece.sh/
-- Support Discord: https://discord.gg/r2WujRAQmh
+- Support (Discord): https://discord.com/users/288822117993283604
