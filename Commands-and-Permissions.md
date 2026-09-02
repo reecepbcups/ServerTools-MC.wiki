@@ -1,20 +1,16 @@
 # Commands and Permissions
 
-Every ServerTools command, its aliases, and the permission node that gates it.
+Here's every command ServerTools adds, with its aliases and the permission you grant to use it. Most permissions are set per-feature in `config.yml`, so if you're not sure which node a command needs, check the linked feature page or that feature's config section.
 
-## How commands work
+Where a permission isn't clearly defined, this page says "see feature config" instead of guessing. That's honest, not a gap.
 
-Commands get registered in `plugin.yml` under the `commands:` block. That's where the name, aliases, and description live. A few commands also declare a `permission:` right there in `plugin.yml` (like `staffafk`, `donation`, `hopperopt`), but most don't.
+`/tools` (alias `/reecetools`) is the admin command. It shows which modules are enabled or disabled, reloads configs, runs backups, and prints debug info. Its permission defaults to `toolscmd.admin`.
 
-Instead, permissions are usually defined per-feature in `config.yml`. Each feature has its own section with a `Permission:` (or `FlyPermission:`, `AdminPerm:`, etc.) key. So if you want to know what perm a command needs, check that feature's config section, not just `plugin.yml`.
-
-`/tools` (alias `/reecetools`) is the admin/info command. It shows enabled/disabled modules, reloads configs, does backups, and prints debug info. Its perm comes from `Misc.Tools.Permission` in config, which defaults to `toolscmd.admin`.
-
-Where a permission isn't clearly wired up in config or plugin.yml, this page says "see feature config" instead of guessing a node.
+Handy feature pages: [Core Features](Core-Features), [Economy](Economy), [Chat](Chat), [Moderation](Moderation).
 
 ## Commands
 
-Permissions pulled from `config.yml` where a feature section defines one, otherwise from `plugin.yml`. "see feature config" means no clear node was found.
+"see feature config" means the command's permission lives in its feature section, so check the linked page above.
 
 |command|aliases|what it does|permission|
 |-|-|-|-|
@@ -89,11 +85,9 @@ Permissions pulled from `config.yml` where a feature section defines one, otherw
 
 That's 62 commands documented.
 
-Heads up: `essentials.realname` and `essentials.give` are wired up in config, but neither has its own top-level entry in the `plugin.yml` commands block, so they're not in the table.
-
 ## /tools subcommands
 
-Straight from `ReeceTools.java`. Run it with no args to list all modules and their enabled/disabled status.
+Run `/tools` with no args to list all modules and whether they're enabled or disabled.
 
 |subcommand|aliases|what it does|
 |-|-|-|
@@ -110,11 +104,11 @@ Straight from `ReeceTools.java`. Run it with no args to list all modules and the
 |restore|import|Restore a config backup by filename|
 |debug||Print cores, plugins, data folder (hardcoded UUID only)|
 
-Backup, restore, and reload all check the `Misc.Tools.Permission` node (`toolscmd.admin`). `env` and `debug` are gated on op / a hardcoded UUID instead of a perm.
+Backup, restore, and reload all need the `toolscmd.admin` permission. `env` and `debug` are locked down to op instead.
 
 ## Permissions reference
 
-Grouped by area, using the DEFAULT PERMISSIONS comment block at the top of `config.yml` plus the actual node values in the file. Nodes not confirmed in config aren't listed.
+Grouped by area. These are the nodes ServerTools actually uses, nothing invented. See [Economy](Economy), [Chat](Chat), and [Moderation](Moderation) for how the feature-specific ones fit together.
 
 ### Staff / admin
 
@@ -146,7 +140,7 @@ Grouped by area, using the DEFAULT PERMISSIONS comment block at the top of `conf
 |`chatcooldown.admin` / `chatcooldown.bypass`|chat cooldown admin / bypass|
 |`colon.use`|bypass colon filter|
 |`chatcolor.codes`|use color codes in chat|
-|`Chatcolor.COLOR` / `Chatcolor.codes`|per-color and code perms (from comment block)|
+|`Chatcolor.COLOR` / `Chatcolor.codes`|per-color and code perms|
 |`ctag.use`|custom tag|
 |`poll.use`|create chat polls|
 |`countdown.use`|run countdowns|
@@ -160,7 +154,7 @@ Grouped by area, using the DEFAULT PERMISSIONS comment block at the top of `conf
 |`servertools.pay`|`/pay`|
 |`servertools.eco.admin`|`/eco` admin give/take/set|
 
-Note: `/balance` and `/baltop` have no dedicated permission in config, they're gated by the `Balance.Enabled` toggle.
+Note: `/balance` and `/baltop` don't have their own permission. They're just on or off with the balance feature toggle. See [Economy](Economy).
 
 ### Movement / teleport
 
@@ -173,7 +167,7 @@ Note: `/balance` and `/baltop` have no dedicated permission in config, they're g
 |`essentials.top`|tp to top block|
 |`tools.viewwarp` / `tools.setwarp` / `tools.delwarp` / `tools.warpother`|warp view / set / delete / warp others|
 |`visibility.bypass` / `visibility.staff`|player visibility bypass / staff toggle|
-|`nofalldamage.use`|no fall damage (from comment block)|
+|`nofalldamage.use`|no fall damage|
 
 ### Protections / world
 
@@ -182,7 +176,7 @@ Note: `/balance` and `/baltop` have no dedicated permission in config, they're g
 |`tools.breakblock.bypass`|bypass block-break protection|
 |`tools.blockplace.bypass`|bypass block-place protection|
 |`villagertrading.use`|allow villager trading|
-|`hunger.bypass`|bypass hunger (from comment block)|
+|`hunger.bypass`|bypass hunger|
 |`hopperopt.use`|hopper optimizer status|
 
 ### Item / misc

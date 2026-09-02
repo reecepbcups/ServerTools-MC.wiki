@@ -1,46 +1,41 @@
 # Placeholders
 
-ServerTools ships its own PlaceholderAPI expansion (identifier `stools`) and can also parse other plugins' PAPI placeholders inside a few of its messages.
+ServerTools adds these PlaceholderAPI placeholders you can drop into any PAPI-aware plugin (scoreboards, tab, holograms, etc). They only work if you have PlaceholderAPI installed.
 
-> Requires: PlaceholderAPI (optional - placeholders only register when PAPI is installed).
+`Needs: PlaceholderAPI (these only work when it's installed).`
 
-## Custom `stools` placeholders
-
-These come from the `stools` expansion. They only work if PlaceholderAPI is installed (see below).
+## The placeholders
 
 |Placeholder|Returns|
 |-|-|
-|`%stools_isvisible%`|`true` if the player is hidden via `/visibility`, else `false`|
-|`%stools_age_<EPOCHTIME>%`|Time between now and the given epoch seconds, formatted like `3d 4h 12m 5s`. See notes below.|
-|`%stools_commandspy%`|`on` if the player has CommandSpy watching, else `off`|
-|`%stools_chatcolor%`|The player's chat color as an `&` code (e.g. `&e`)|
-|`%stools_staffafk%`|`true` if the player is staff-AFK, else `false`|
+|`%stools_isvisible%`|`true` or `false` - whether the player is hidden via `/visibility`|
+|`%stools_age_<EPOCHTIME>%`|A formatted time since/until a given epoch timestamp. See below.|
+|`%stools_commandspy%`|`on` or `off` - whether the player has command spy on|
+|`%stools_chatcolor%`|The player's selected chat color code (like `&e`)|
+|`%stools_staffafk%`|`true` or `false` - whether the player is AFK as staff|
 
-Any unknown key under `stools` returns `STOOLS-PAPI-ERROR`.
+If you type a placeholder that doesn't exist, you'll get back `STOOLS-PAPI-ERROR`. That usually means a typo.
 
-### `%stools_age_%` notes
+### About `%stools_age_<EPOCHTIME>%`
 
-The `<EPOCHTIME>` part is a Unix timestamp in seconds (grab one from something like epochconverter.com). It works both ways:
-
-- if the timestamp is in the future, you get the time until then
-- if it's in the past, you get the time since then
-
-Format drops empty units, so you might see `2d 5h` or just `45s`. If you leave off the timestamp entirely (`%stools_age%`), it just echoes back `%stools_age_<EPOCHTIME>%`. A non-numeric value returns nothing (null).
+Put a Unix epoch time (in seconds) where `<EPOCHTIME>` is, and it shows how long ago that was, or how long until then. Need an epoch value? Grab one from https://www.epochconverter.com.
 
 ```text
-%stools_age_1622318400%  ->  e.g. "4y 32d 1h ..."
+%stools_age_1622318400%  ->  "4y 32d 1h ..."
 ```
 
-## Using other plugins' PAPI placeholders
+## Using other plugins' placeholders in ServerTools
 
-ServerTools can run external PAPI placeholders (like `%server_uptime%`, `%vault_eco_balance%`, etc.) through some of its own messages. All of these need PlaceholderAPI installed.
+You can also use other plugins' PlaceholderAPI placeholders inside ServerTools messages. This works in:
 
-|Feature|Where|Toggle|
-|-|-|-|
-|Chat format|Player chat messages|`Chat.ChatFormat.EnabledPAPIinMessages` (also needs the `chat.placeholder.message` permission, and the message must contain a `%`)|
-|Join MOTD|The join message lines|None - parses automatically when PAPI is installed|
-|Holograms|Hologram lines|None - parses automatically when PAPI is installed (uses a random online player, so non-player placeholders like `%server_uptime%` work)|
-|Fancy announce|`/fancyannounce` text|None - parses automatically when PAPI is installed|
-|Server info commands|Configured info command replies|None - parses automatically when PAPI is installed|
+- the join MOTD
+- holograms
+- fancy announcements
+- server-info commands
+- chat format (this one needs `Chat.ChatFormat.EnabledPAPIinMessages: true`)
 
-So `Chat.ChatFormat.EnabledPAPIinMessages` is the only config toggle. The rest just turn on by themselves once PlaceholderAPI is present.
+```yaml
+Chat:
+  ChatFormat:
+    EnabledPAPIinMessages: true
+```

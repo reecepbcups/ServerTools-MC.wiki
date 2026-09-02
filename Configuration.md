@@ -1,86 +1,57 @@
 # Configuration
 
-Everything in ServerTools is a self-contained feature class that gets auto-discovered at startup and flipped on or off by a single `Enabled: true/false` in `config.yml`. No feature is hard-wired. If it's off in config, its class just never gets instantiated.
+Here's how ServerTools works and how to set it up in `config.yml`.
 
-## The modular design
+ServerTools is a modular all-in-one management plugin. Every feature (economy, chat formatting, moderation tools, warps, and so on) is a module you switch on or off in `config.yml`. Nothing is forced on you. If a feature is off, it just doesn't run. Turn on only what your server needs.
 
-Each feature lives in a package (like `sh.reece.core` or `sh.reece.moderation`). On enable, the `Loader` scans the plugin jar, finds the classes in those packages, and constructs them. The class itself reads its own `Enabled` flag from config, so toggling a feature is just editing one line.
+## Turning features on and off
 
-The config groups map roughly onto feature areas. Here's what each top-level section covers:
+Find the feature in `config.yml`, set `Enabled: true` or `Enabled: false`, then reload or restart the server. That's it.
 
-|Section|What it covers|
-|-|-|
-|`FeaturesGUI`|In-game GUI for browsing features (off by default)|
-|`Disabled`|Toggles that turn OFF vanilla behavior (crop trample, fall damage, phantom spawns, etc.)|
-|`Core`|Essentials-style commands: fly, heal, tp, gamemode, enderchest, warps, spawn, messaging|
-|`Commands`|Extra standalone commands: speed, stafflist, countdown, daily rewards, reclaim|
-|`Chat`|Chat formatting, cooldowns, tags, colors, emojis, custom death messages|
-|`Events`|Event-driven stuff: anti-craft, world effects, join MOTD, launchpads|
-|`Moderation`|Staff tools: mutechat, clearchat, freeze, whitelist bypass, reports, commandspy|
-|`Cooldowns`|Item cooldowns (ender pearls, golden/god apples)|
-|`Economy`|Built-in Vault economy provider backed by SQLite. Pay, balance, baltop, admin eco|
-|`Misc`|Grab bag: rename, clearlag, holograms, command aliases, visibility, scheduled tasks|
-|`Bungee`|Bungee server-switch command|
-|`AutoBroadcast`|Timed broadcast messages (list lives in config)|
-|`Donation`|Donation announcement command|
-|`FancyAnnounce`|Configurable announcement groups with argument placeholders|
-|`ServerInfoCMDS`|Overrides server info commands|
-|`ShopWorkAround`|Remaps clicks in another shop plugin's GUI to run commands|
-|`Vouchers`|Redeemable voucher/bundle items|
-|`Hoppers`|Experimental hopper optimizer (sleeps idle hoppers). Off by default|
-
-## Load phases
-
-The `Loader` runs through a fixed list of phases in order. Each phase names one or more packages to scan:
-
-```text
-Commands      -> sh.reece.cmds, sh.reece.bungee
-Core Features -> sh.reece.core, sh.reece.core.warp, sh.reece.core.economy
-Chat          -> sh.reece.chat
-Events        -> sh.reece.events
-Hoppers       -> sh.reece.hoppers
-Cooldowns     -> sh.reece.cooldowns
-Toggleable    -> sh.reece.disabled
-Moderation    -> sh.reece.moderation
-GUIs          -> sh.reece.GUI
-Runnables     -> sh.reece.runnables
-```
-
-Two rules decide what actually loads:
-
-- A class only loads if it has a constructor taking `Main` (that's the "I'm a feature" signal). No such constructor, it's skipped.
-- Classes whose name starts with `_` are skipped entirely. Handy for helpers you don't want auto-loaded.
-
-Abstract classes are also skipped. Load order is deterministic (jar order within each package), even though the class loading itself runs in parallel for speed.
-
-## @RequiresPlugin
-
-Some features need another plugin to be present. Slap `@RequiresPlugin` on the class and it'll silently skip loading if the named plugin isn't enabled:
-
-```java
-@RequiresPlugin("Vault")
-public class SomeEconomyThing {
-    public SomeEconomyThing(Main plugin) { ... }
-}
-```
-
-If Vault isn't installed here, the class just doesn't load and you get a small console note. No crash, no error. You can require multiple plugins and all of them must be enabled.
-
-These are the plugins ServerTools softdepends on (loads after them if they're present, works fine without):
+For example, to turn on the fly command:
 
 ```yaml
-softdepend: [LuckPerms, Vault, PlaceholderAPI, TAB, WorldGuard]
+Core:
+  Fly:
+    Enabled: true
 ```
 
-## Global config
+Set it to `false` and it stops running. Same pattern for pretty much everything.
+
+## What's in config.yml
+
+The config is split into top-level sections. Here's what each one covers and where to read more:
+
+|Section|What it does|
+|-|-|
+|`FeaturesGUI`|In-game menu for browsing features (off by default)|
+|`Disabled`|Turns OFF vanilla behavior like crop trample, fall damage, phantom spawns. See [World and Mob Protections](World-and-Mob-Protections)|
+|`Core`|Everyday commands: fly, heal, tp, gamemode, enderchest, warps, spawn, messaging. See [Core Features](Core-Features)|
+|`Commands`|Extra standalone commands: speed, stafflist, countdown, daily rewards, reclaim|
+|`Chat`|Chat formatting, cooldowns, tags, colors, emojis, custom death messages. See [Chat](Chat)|
+|`Events`|Event-driven stuff: anti-craft, world effects, join MOTD, launchpads. See [Events, Cooldowns and Tasks](Events-Cooldowns-and-Tasks)|
+|`Moderation`|Staff tools: mutechat, clearchat, freeze, whitelist bypass, reports, commandspy. See [Moderation](Moderation)|
+|`Cooldowns`|Item cooldowns like ender pearls and golden/god apples. See [Events, Cooldowns and Tasks](Events-Cooldowns-and-Tasks)|
+|`Economy`|Built-in economy: pay, balance, baltop, admin eco. See [Economy](Economy)|
+|`Misc`|Grab bag: rename, clearlag, holograms, command aliases, visibility, scheduled tasks. See [Utilities and Misc](Utilities-and-Misc)|
+|`Bungee`|Bungee server-switch command|
+|`AutoBroadcast`|Timed broadcast messages|
+|`Donation`|Donation announcement command|
+|`FancyAnnounce`|Configurable announcement groups with placeholders|
+|`ServerInfoCMDS`|Overrides server info commands|
+|`ShopWorkAround`|Remaps clicks in another shop plugin's GUI to run commands|
+|`Vouchers`|Redeemable voucher and bundle items|
+|`Hoppers`|Experimental hopper optimizer that sleeps idle hoppers (off by default). See [Hopper Optimization](Hopper-Optimization)|
+
+## Global settings
 
 A few settings sit at the top of `config.yml` and affect everything:
 
-- `Language` - `en` or `de`. Picks which file under `translations/` gets loaded for messages.
-- `LoadWithTimings` - when `true`, prints per-phase load timings to console on startup. Nice for debugging slow loads.
-- `PluginVariables` - custom `%NAME%` variables you can drop into any message. Define once, use everywhere.
+- `Language: en` - pick `en` (English) or `de` (German) for plugin messages.
+- `LoadWithTimings` - set `true` to print startup timing info to console. Handy if you're chasing a slow startup.
+- `PluginVariables` - custom `%NAME%` variables you define once and reuse in any message. Great for your store link, Discord invite, server name, and the like.
 
-Here's the real `PluginVariables` block from the default config:
+Here's the default `PluginVariables` block:
 
 ```yaml
 PluginVariables:
@@ -93,14 +64,24 @@ PluginVariables:
   SUPPORT: discord.com/invite/SUPPORTSERVER
 ```
 
-So writing `%STORE%` in a broadcast or MOTD line gets swapped for the store URL at send time.
+Now dropping `%STORE%` into a broadcast or MOTD swaps in your store URL when the message sends. Change these to your own links and you only have to update them in one place.
 
-## Config auto-updates
+## Optional plugins
 
-You don't have to rebuild your config when you update the plugin. On a version bump, ServerTools runs `ConfigUpdater`, which merges any new keys from the packaged default into your existing file. Your values and comments stay put, new keys just get appended where they belong.
+Some features unlock when you have another plugin installed. All of these are optional and ServerTools runs fine without any of them:
 
-It also makes a backup of your config folder before touching anything when the version changes, so nothing's lost. A handful of user-owned sections (like `PluginVariables`, `AutoBroadcast.Messages`, `FancyAnnounce.Groups`, `Cooldowns`) are treated as ignored, meaning your entries there are copied over as-is and never overwritten by defaults.
+- Vault - economy hooks so other plugins can read balances
+- LuckPerms - permission group support (like chat tags per rank)
+- PlaceholderAPI - use its placeholders in your messages
+- WorldGuard - region-aware features
+- TAB - tab list integration
+
+If a feature needs one of these, it just stays off until you install the plugin. No errors, nothing breaks.
+
+## Updating won't break your config
+
+When you update ServerTools, any new config keys get added to your `config.yml` automatically. Your existing settings, comments, and custom stuff like `PluginVariables` and your broadcast messages stay exactly as you left them. So upgrading is safe, no need to redo your config from scratch.
 
 ## Requirements
 
-ServerTools needs Minecraft 1.18+. On startup the `Loader` checks the server version, and if it's older than 1.18 it logs a warning, points you at the legacy build, and disables itself rather than running broken.
+ServerTools needs Minecraft 1.18 or newer. On an older version it warns you, points you at the legacy build, and turns itself off instead of running broken.
