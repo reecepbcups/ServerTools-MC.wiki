@@ -30,6 +30,40 @@ The permission nodes look like `essentials.fly` and so on. That's just the namin
 
 **Repair** `Core.Repair` (off). `/repair` (or `/fix`) mends the held tool, weapon, or armor. `/repair all` mends everything. Enchanted items need `repair.enchanted`. If you've got Vault + an economy it charges per repair, otherwise it's free. Single `Cost` defaults to 1500 (perm `essentials.repair`), All `Cost` to 15000 (perm `essentials.repair.all`).
 
+Both also take a `Cooldown`, off (`0`) out of the box. It reads `600s`, `15m`, `1h30m`, or a plain number of seconds. `/repair` and `/repair all` run their own separate timers, and a cooldown only starts if the repair actually happened, so a failed charge or an empty hand doesn't burn it.
+
+```yaml
+Core:
+  Repair:
+    Enabled: true
+    Single:
+      Permission: essentials.repair
+      Cost: 1500.0
+      Cooldown: 60s
+    All:
+      Permission: essentials.repair.all
+      Cost: 15000.0
+      Cooldown: 30m
+```
+
+Want different prices per rank? The numbers go in the permission node instead of the config:
+
+|node|what it does|
+|-|-|
+|`servertools.repair.single.cost.750`|`/repair` costs 750 for this rank|
+|`servertools.repair.single.cooldown.30s`|30s cooldown on `/repair`|
+|`servertools.repair.all.cost.5000`|`/repair all` costs 5000|
+|`servertools.repair.all.cooldown.15m`|15m cooldown on `/repair all`|
+
+Hold several of them and the cheapest cost plus the shortest cooldown win. Anything a player has no node for falls back to the config value. So donators on a 15m timer at 5k is just:
+
+```bash
+lp group vip permission set servertools.repair.all.cost.5000
+lp group vip permission set servertools.repair.all.cooldown.15m
+```
+
+These aren't declared in `plugin.yml`, so set them explicitly. A `servertools.*` wildcard won't pick them up. Costs still only apply with Vault + an economy installed, but cooldowns work either way.
+
 ## Staff and admin
 
 **God** `Core.God` (off). `/god` toggles damage immunity and auto-heal for yourself. Clears when you quit. Perm `essentials.god`.

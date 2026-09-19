@@ -16,7 +16,7 @@ Handy feature pages: [Core Features](Core-Features), [Economy](Economy), [Chat](
 |-|-|-|-|
 |tools|reecetools|Admin/info command: modules, reload, backups|`toolscmd.admin`|
 |ctag|customtag|Set/clear a custom LuckPerms tag|`ctag.use`|
-|repair|fix|Repair item durability (`[all]`)|`essentials.repair`, all: `essentials.repair.all`|
+|repair|fix|Repair item durability (`[all]`), optional cost + cooldown|`essentials.repair`, all: `essentials.repair.all`|
 |enchant|enchantment|Enchant held item|`essentials.enchant`|
 |extinguish|ext|Remove fire from a player|`essentials.ext`, others: `essentials.ext.others`|
 |hat||Wear held item as a hat|`essentials.hat`|
@@ -185,6 +185,10 @@ Note: `/balance` and `/baltop` don't have their own permission. They're just on 
 |-|-|
 |`tools.rename` / `tools.rename.lore`|rename item name / lore|
 |`essentials.repair` / `essentials.repair.all`|repair item / all items|
+|`servertools.repair.single.cost.<amount>`|per-rank `/repair` price, cheapest node wins|
+|`servertools.repair.single.cooldown.<time>`|per-rank `/repair` cooldown, e.g. `30s`|
+|`servertools.repair.all.cost.<amount>`|per-rank `/repair all` price|
+|`servertools.repair.all.cooldown.<time>`|per-rank `/repair all` cooldown, e.g. `15m`|
 |`essentials.enchant`|enchant items|
 |`essentials.hat`|wear item as hat|
 |`essentials.workbench`|open workbench|
