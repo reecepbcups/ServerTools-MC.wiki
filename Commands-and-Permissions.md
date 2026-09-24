@@ -52,6 +52,7 @@ Handy feature pages: [Core Features](Core-Features), [Economy](Economy), [Chat](
 |rename||Rename held item|name: `tools.rename`, lore: `tools.rename.lore`|
 |reclaim||Reclaim per-season rank rewards|see feature config (per-group)|
 |visibility||Toggle seeing other players|bypass: `visibility.bypass`, staff: `visibility.staff`|
+|vanish|v|Hide yourself from players without the vanish permission|`essentials.vanish`|
 |alt|alttp, altteleport|Teleport to alts you own|see feature config|
 |poll|chatpoll|In-game chat polls|`poll.use`|
 |commandspy|cmdspy|Spy on player commands|`commandspy.use`|
@@ -83,7 +84,7 @@ Handy feature pages: [Core Features](Core-Features), [Economy](Economy), [Chat](
 |reply|m, msg, r, message, socialspy, disablemessaging, disablemessage, disablemsg, tpm, togglepms, togglemsg, togglemessaging|Message / reply / socialspy|msg: `essentials.message`, reply: `essentials.reply`, socialspy: `essentials.socialspy`, togglemsg: `essentials.togglemsg`|
 |warp|warps, setwarp, delwarp, remwarp, addwarp, warpinfo|Warp management|view: `tools.viewwarp`, set: `tools.setwarp`, del: `tools.delwarp`, other: `tools.warpother`|
 
-That's 62 commands documented.
+That's 63 commands documented.
 
 ## /tools subcommands
 
@@ -167,6 +168,7 @@ Note: `/balance` and `/baltop` don't have their own permission. They're just on 
 |`essentials.top`|tp to top block|
 |`tools.viewwarp` / `tools.setwarp` / `tools.delwarp` / `tools.warpother`|warp view / set / delete / warp others|
 |`visibility.bypass` / `visibility.staff`|player visibility bypass / staff toggle|
+|`essentials.vanish`|use `/vanish`, see other vanished players|
 |`nofalldamage.use`|no fall damage|
 
 ### Protections / world

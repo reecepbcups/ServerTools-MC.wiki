@@ -57,6 +57,13 @@ Converts a player's XP into a bottle item (this is XP, not money). `/xpbottle <a
 - Config: `Misc.XPBottle`
 - On by default: no
 
+### RemoveResourcePacksOnJoin
+
+Removes any server resource packs from the player as soon as they join.
+
+- Config: `Events.RemoveResourcePacksOnJoin`
+- On by default: no
+
 ### NoBedExplosionInNether
 
 Stops beds from blowing up when used in the Nether or End.

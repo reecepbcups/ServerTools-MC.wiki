@@ -25,6 +25,14 @@ Lets players hide other players. `/visibility all` shows everyone, `/visibility 
 - Perms: `visibility.bypass` (these players stay visible in `staff` mode). `visibility.staff` unlocks the admin subcommands.
 - Placeholder: `%stools_isvisible%` returns `true`/`false` (true means the player is currently hidden)
 
+### Vanish
+
+`/vanish` (alias `/v`) toggles hiding yourself from anyone without the vanish permission. Staff with the same permission still see each other. Sets the `vanished` metadata key, so `/stafflist` skips vanished staff too.
+
+- Config: `Misc.Vanish.Enabled` -> default **true**
+- Perm: `essentials.vanish` (gates using `/vanish` and seeing other vanished players)
+- Doesn't touch join/quit messages, mob AI, or drops. Grab a dedicated plugin if you need that.
+
 ### Rename
 
 `/rename` sets an item's display name or edits its lore, and can block anvil-renaming of certain items.
